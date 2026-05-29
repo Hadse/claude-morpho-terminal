@@ -3,12 +3,14 @@
 En minimalistisk statuslinje for [Claude Code](https://claude.com/claude-code) — viser kontekstbruk, tokenforbruk og kostnad med dempede farger og unicode-ikoner.
 
 ```
-◆ 12% 200k   ◇ 45.2k   $ 0.1980
+⚡ Opus 4.7   ◆ 12% 1000k   ⎇ main   ◇ 45.2k   $ 0.4200
 ```
 
+- `⚡`  modellnavn (Claude-modellen som svarer) — dempet magenta
 - `◆`  kontekstbruk (% og total størrelse) — dempet cyan
+- `⎇`  git branch (skjules om du ikke er i et git-repo) — dempet gul
 - `◇`  totalt antall tokens — dempet grå
-- `$`  estimert kostnad — dempet grønn
+- `$`  kostnad (bruker Claude Codes offisielle `cost.total_cost_usd` når tilgjengelig, ellers Sonnet-estimat) — dempet grønn
 
 ## Installasjon
 
@@ -41,14 +43,16 @@ Krav: Python 3.7+ og Claude Code.
 Fargene styres av ANSI-koder øverst i `statusline.py`:
 
 ```python
-DIM_CYAN  = '\033[2;36m'   # kontekst
-DIM       = '\033[2;37m'   # tokens
-DIM_GREEN = '\033[2;32m'   # kostnad
+DIM_CYAN    = '\033[2;36m'   # kontekst
+DIM_YELLOW  = '\033[2;33m'   # git branch
+DIM_WHITE   = '\033[2;37m'   # tokens
+DIM_GREEN   = '\033[2;32m'   # kostnad
+DIM_MAGENTA = '\033[2;35m'   # modell
 ```
 
 Bytt tallet etter `2;` til ønsket ANSI-farge (31 rød, 32 grønn, 33 gul, 34 blå, 35 magenta, 36 cyan, 37 hvit). Fjern `2;` for full styrke i stedet for dempet.
 
-Kostnadsestimatet bruker prising for Claude Sonnet ($3 input / $15 output per million tokens). Juster konstantene i `cost = ...`-linjen om du bruker en annen modell.
+Skriptet foretrekker `cost.total_cost_usd` fra Claude Codes statusline-JSON. Hvis det feltet ikke er tilgjengelig, faller den tilbake til et estimat basert på Claude Sonnet-priser ($3 input / $15 output per million tokens). Bytt konstantene i `cost = ...`-fallback-linjen om du primært bruker en annen modell uten offisielt kostnadsfelt.
 
 ## Hvordan det fungerer
 
