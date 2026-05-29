@@ -16,11 +16,11 @@ Krav: Python 3.7+ og Claude Code.
 
 1. Last ned `statusline.py` til en mappe du eier, f.eks. `~/.claude/`:
    ```bash
-   curl -o ~/.claude/statusline.py https://raw.githubusercontent.com/<din-bruker>/claude-morpho-terminal/main/statusline.py
+   curl -o ~/.claude/statusline.py https://raw.githubusercontent.com/hadse/claude-morpho-terminal/main/statusline.py
    ```
    På Windows (PowerShell):
    ```powershell
-   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/<din-bruker>/claude-morpho-terminal/main/statusline.py" -OutFile "$env:USERPROFILE\.claude\statusline.py"
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/hadse/claude-morpho-terminal/main/statusline.py" -OutFile "$env:USERPROFILE\.claude\statusline.py"
    ```
 
 2. Aktiver i `~/.claude/settings.json` (eller `.claude/settings.json` per prosjekt):
