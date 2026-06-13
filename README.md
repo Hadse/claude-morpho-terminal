@@ -58,6 +58,27 @@ Skriptet foretrekker `cost.total_cost_usd` fra Claude Codes statusline-JSON. Hvi
 
 Claude Code sender sesjonsdata som JSON på stdin til `statusLine.command`. Skriptet leser kontekstvindu, tokens og beregner kostnad, og skriver én linje til stdout som Claude Code rendrer nederst i terminalen.
 
+## Enigma — kontrollsenteret
+
+`enigma.py` er et frittstående kontrollsenter som leser Claude Codes lokale sesjonslogger (`~/.claude/projects/**/*.jsonl`) og samler **all** aktiviteten din til ett oversiktsbilde i terminalen — med samme dempede estetikk som statuslinjen.
+
+```bash
+python enigma.py              # full oversikt
+python enigma.py --days 7     # bare siste 7 dager
+python enigma.py --json       # maskinlesbar JSON i stedet for dashboard
+python enigma.py --dir PATH   # les fra en annen .claude-mappe
+```
+
+Det viser:
+
+- **Oversikt** — antall sesjoner, meldinger, tokens (inn/ut/cache), total kostnad og tidsperiode
+- **Aktivitet** — en liten sparkline over de siste 14 dagene
+- **Modeller** — hvilke Claude-modeller du har brukt, rangert
+- **Verktøy** — de mest brukte verktøyene (Bash, Read, Edit, …)
+- **Prosjekter** — sesjoner, meldinger, tokens og kostnad per prosjekt
+
+Kostnad bruker offisielle `costUSD`/`total_cost_usd`-felt der de finnes, og faller ellers tilbake til et Sonnet-estimat ($3 inn / $15 ut per million tokens) for tokens uten offisielt tall. Krever bare Python 3.7+ og standardbiblioteket — ingen avhengigheter. Mappen kan også overstyres med miljøvariabelen `CLAUDE_CONFIG_DIR`.
+
 ## Lisens
 
 MIT
